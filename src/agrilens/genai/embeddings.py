@@ -84,7 +84,12 @@ def format_documents(spec: ModelSpec, documents: list[str]) -> list[str]:
 
 
 def load_model(spec: ModelSpec) -> "SentenceTransformer":
-    """Charge le modele sur le processeur, a la revision epinglee."""
+    """Charge le modele sur le processeur, a la revision epinglee, en float32.
+
+    Le format de calcul est impose pour tous les modeles : sinon la bibliotheque
+    suit la configuration du modele (Qwen3 se charge en bfloat16, tres lent sur CPU).
+    """
+    import torch
     from sentence_transformers import SentenceTransformer
 
     return SentenceTransformer(
@@ -92,6 +97,7 @@ def load_model(spec: ModelSpec) -> "SentenceTransformer":
         revision=spec.revision,
         trust_remote_code=spec.trust_remote_code,
         device="cpu",
+        model_kwargs={"dtype": torch.float32},
     )
 
 
