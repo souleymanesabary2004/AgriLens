@@ -61,3 +61,5 @@ linkedin/
 
 # Exception : modele de la v1 (104 Ko), versionne dans git
 !models/head_mobilenetv2_v1.pt
+mlartifacts/
+07_rag_genai/eval/revue_validation_v2.md

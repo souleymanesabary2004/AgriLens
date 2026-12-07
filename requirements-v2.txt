@@ -1,3 +1,9 @@
 # Bibliotheques ajoutees par la v2, une ligne par paquet avec sa version
 ruff==0.17.6
 pre-commit==4.7.0
+# P1.3 : comparaison des modeles d embeddings (installes en local, pas dans la CI)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+transformers==5.24.1
+sentence-transformers==6.3.0
+mlflow==3.17.1
