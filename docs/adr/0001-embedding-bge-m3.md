@@ -1,9 +1,11 @@
 # ADR 0001 : Modèle d'embedding du RAG v2 (BGE-M3)
 
-- Statut : accepté, **provisoire jusqu'à la mesure de P1.11**
-- Date : 24 novembre 2026
+- Statut : **remplacé par l'ADR 0003 (12 décembre 2026)**. Initialement : accepté, provisoire jusqu'à la mesure de P1.11
+- Date : 24 novembre 2026 (mise à jour du statut : 12 décembre 2026)
 - Décideur : Souleymane Soumahoro
 - Étape du projet : P1.3 (embeddings), décidé à la fin de P1.2
+
+> Ce document est conservé tel qu'il a été écrit le 24 novembre : il montre ce que je savais avant de mesurer. Le choix a été revu après la mesure de six modèles sur nos données. Voir la section 8 et l'ADR 0003 (`docs/adr/0003-choix-modele-embeddings-gte-base.md`).
 
 ## 1. Contexte
 
@@ -79,3 +81,25 @@ Ce choix repose sur des caractéristiques techniques, pas sur une mesure sur nos
 - Découpage : `src/agrilens/genai/chunking.py`, décisions D9 à D14 du cahier d'avancement.
 - Mesures de sections : `scripts/measure_sections.py`.
 - Étapes suivantes : P1.3 (embeddings), P1.4 (ChromaDB, 1024 dimensions), P1.11 (évaluation).
+
+## 8. Mise à jour du 12 décembre 2026 : choix remplacé par l'ADR 0003
+
+La clause de la section 6 s'est appliquée : le choix a été remis en cause par la mesure, et il est remplacé. Le modèle retenu est `Alibaba-NLP/gte-multilingual-base` (voir l'ADR 0003). La comparaison a été faite plus tôt que prévu, en P1.3 et avec six modèles, après une règle de décision écrite avant toute mesure (ADR 0002).
+
+**Pourquoi gte-base, en résumé** (le détail et les chiffres complets sont dans l'ADR 0003) :
+
+1. Six modèles ont été mesurés deux fois sur les mêmes 51 questions, avec une règle de décision écrite avant toute mesure (ADR 0002). Les mesures sont identiques d'un essai à l'autre.
+2. Cinq modèles sur six réussissent au moins 94 % des questions. Avec 51 questions, le test statistique ne peut pas les départager : ils sont tous « finalistes » au sens de l'ADR 0002.
+3. La règle départage alors les finalistes par la latence médiane. Le plus rapide était MiniLM, mais il a été écarté par une décision post-hoc (prise après avoir vu les résultats, déclarée comme telle dans l'ADR 0003) : il tronque 40 passages sur 84, et sur la section attendue il fait 43/51 contre 51/51 (8 questions perdues, 0 gagnée, p ≈ 0,008).
+4. Parmi les modèles restants, gte-base est le plus rapide : 113 à 117 ms par requête, contre 285 ms au minimum pour les autres. Il obtient 51/51 sur la fiche et 51/51 sur la section, une fenêtre de 8192 tokens (aucune troncature), le format `safetensors`, et aucun préfixe à gérer. Ses 768 dimensions sont plus légères que les 1024 de BGE-M3.
+5. Ce n'est pas une supériorité démontrée : c'est le meilleur compromis mesuré, sur un jeu de validation saturé. Le choix reste révisable dans les conditions fixées par l'ADR 0003.
+
+Ce qui a changé par rapport au raisonnement du 24 novembre :
+
+- **L'argument « sparse » est affaibli.** Le cahier prévoit déjà BM25 pour la partie lexicale de la recherche hybride (dense + BM25 + RRF). Les poids sparse de BGE-M3 ne sont donc plus nécessaires pour avoir une recherche hybride. De plus, la mesure de P1.3 n'a évalué que les vecteurs denses : l'avantage sparse de BGE-M3 n'a pas été mesuré sur nos données.
+- **La troncature de MiniLM est confirmée par la mesure.** Les passages font en moyenne 133 tokens (maximum 251). Avec une fenêtre de 128 tokens, MiniLM en tronque 40 sur 84. C'était le risque de la section 1 ; il est maintenant chiffré.
+- **BGE-M3 est distribué seulement au format pickle** (fichier `.bin`), sans version `safetensors`. Le format pickle peut exécuter du code à l'ouverture du fichier, ce qui est un défaut de sécurité pour un usage en entreprise. Les cinq autres modèles comparés sont en `safetensors`. C'est un critère qui n'existait pas dans l'ADR 0001.
+- **BGE-M3 se classe sous plusieurs concurrents sur nos données** (51 questions dans le périmètre) : 48/51 sur la fiche et 48/51 sur la section, contre 51/51 pour gte-base et arctic-l-v2 ; MRR 0,878 contre 0,912 pour gte-base. Sa latence médiane (285 à 315 ms) est environ 2,5 fois celle de gte-base (113 à 117 ms). L'écart de réussite avec gte-base (3 questions) n'est pas démontré statistiquement par le test des signes (p = 0,25) : on ne dit pas que BGE-M3 est « moins bon », on dit qu'il n'apporte pas de gain mesurable face à son coût, ce qui est exactement la condition prévue en section 6.
+- **MiniLM n'est plus la baseline de P1.11 mais une des six options mesurées en P1.3.** Il a été écarté par une décision post-hoc, déclarée comme telle dans l'ADR 0003.
+
+Ce qui ne change pas : le corpus, le découpage en 84 chunks, le jeu de validation v2, et le jeu de test, toujours verrouillé jusqu'à P3.9.
