@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "modele": "qwen3-0.6b",
+    "label": "run1",
+    "chargement_s": 28.52016349999758,
+    "format_calcul": "torch.float32",
+    "n_passages": 84,
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "sentence-transformers": "6.3.0"
+    },
+    "git_commit": "1915d0ad",
+    "git_dirty": false,
+    "validation_sha256": "21000c4b9d1e7d45565166b470189eda923debb12fa68637fd93e0258088f861"
+  },
+  "summary": {
+    "n_questions": 51,
+    "hit_fiche": 49,
+    "hit_section": 49,
+    "mrr_fiche": 0.8706816059757235,
+    "latence_mediane_ms": 824.5497999887448,
+    "indexation_mediane_s": 149.95021799999813,
+    "dimensions": 1024,
+    "par_groupe": {
+      "conditions": {
+        "n": 11,
+        "hit_fiche": 11,
+        "hit_section": 11
+      },
+      "confusion": {
+        "n": 5,
+        "hit_fiche": 5,
+        "hit_section": 5
+      },
+      "english": {
+        "n": 4,
+        "hit_fiche": 4,
+        "hit_section": 4
+      },
+      "plante_saine": {
+        "n": 9,
+        "hit_fiche": 9,
+        "hit_section": 9
+      },
+      "prevention": {
+        "n": 11,
+        "hit_fiche": 10,
+        "hit_section": 10
+      },
+      "symptomes": {
+        "n": 15,
+        "hit_fiche": 14,
+        "hit_section": 14
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "v2-001",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 745.4613000008976,
+      "top5": [
+        "tomate_alternariose|Symptômes",
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_corynesporiose|Symptômes",
+        "tomate_alternariose|Confusions possibles",
+        "tomate_septoriose|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-002",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 841.9503000041004,
+      "top5": [
+        "tomate_alternariose|Conditions favorables",
+        "tomate_alternariose|Symptômes",
+        "tomate_corynesporiose|Confusions possibles",
+        "tomate_alternariose|Confusions possibles",
+        "tomate_alternariose|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-003",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 975.7500999985496,
+      "top5": [
+        "tomate_alternariose|Prévention et pratiques générales",
+        "tomate_alternariose|Conditions favorables",
+        "tomate_septoriose|Prévention et pratiques générales",
+        "tomate_tache_bacterienne|Prévention et pratiques générales",
+        "tomate_mildiou|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-004",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 980.8159000094747,
+      "top5": [
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_alternariose|Symptômes",
+        "tomate_septoriose|Symptômes",
+        "tomate_corynesporiose|Symptômes",
+        "tomate_mildiou|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-005",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 846.2088000087533,
+      "top5": [
+        "tomate_tache_bacterienne|Conditions favorables",
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_tache_bacterienne|Prévention et pratiques générales",
+        "tomate_tache_bacterienne|Confusions possibles",
+        "tomate_tache_bacterienne|À savoir"
+      ]
+    },
+    {
+      "id": "v2-006",
+      "type": "confusion",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 824.5497999887448,
+      "top5": [
+        "tomate_tache_bacterienne|Confusions possibles",
+        "tomate_alternariose|Confusions possibles",
+        "tomate_corynesporiose|Confusions possibles",
+        "tomate_alternariose|Symptômes",
+        "tomate_tache_bacterienne|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-007",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 896.1469999921974,
+      "top5": [
+        "tomate_cladosporiose|Symptômes",
+        "tomate_mildiou|Symptômes",
+        "tomate_alternariose|Symptômes",
+        "tomate_cladosporiose|Conditions favorables",
+        "tomate_septoriose|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-008",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 641.5704999963054,
+      "top5": [
+        "tomate_cladosporiose|Conditions favorables",
+        "tomate_alternariose|Conditions favorables",
+        "tomate_mildiou|Conditions favorables",
+        "tomate_corynesporiose|Conditions favorables",
+        "tomate_septoriose|Conditions favorables"
+      ]
+    },
+    {
+      "id": "v2-009",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": false,
+      "hit_section": false,
+      "rr": 0.16666666666666666,
+      "latence_ms": 887.0049999968614,
+      "top5": [
+        "tomate_septoriose|Prévention et pratiques générales",
+        "tomate_alternariose|Prévention et pratiques générales",
+        "tomate_mildiou|Prévention et pratiques générales",
+        "tomate_tache_bacterienne|Prévention et pratiques générales",
+        "tomate_tylcv|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-010",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": false,
+      "hit_section": false,
+      "rr": 0.07142857142857142,
+      "latence_ms": 1260.3349999990314,
+      "top5": [
+        "tomate_mildiou|Symptômes",
+        "tomate_septoriose|Symptômes",
+        "mais_saine|Ce qui peut ressembler à une maladie",
+        "mais_rouille_commune|Symptômes",
+        "tomate_tylcv|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-011",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 835.8136999886483,
+      "top5": [
+        "tomate_acariens|Conditions favorables",
+        "tomate_acariens|Prévention et pratiques générales",
+        "tomate_acariens|Confusions possibles",
+        "tomate_acariens|Symptômes",
+        "tomate_acariens|À savoir"
+      ]
+    },
+    {
+      "id": "v2-012",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 959.6235000062734,
+      "top5": [
+        "tomate_acariens|Prévention et pratiques générales",
+        "tomate_acariens|Confusions possibles",
+        "tomate_acariens|Symptômes",
+        "tomate_acariens|À savoir",
+        "tomate_acariens|Conditions favorables"
+      ]
+    },
+    {
+      "id": "v2-013",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.5,
+      "latence_ms": 835.0090000021737,
+      "top5": [
+        "tomate_mildiou|Prévention et pratiques générales",
+        "tomate_mosaique|Prévention et pratiques générales",
+        "tomate_tache_bacterienne|Prévention et pratiques générales",
+        "tomate_tylcv|Prévention et pratiques générales",
+        "tomate_alternariose|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-014",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 1022.6809999876423,
+      "top5": [
+        "tomate_mosaique|Prévention et pratiques générales",
+        "tomate_tache_bacterienne|Prévention et pratiques générales",
+        "tomate_mildiou|Prévention et pratiques générales",
+        "tomate_alternariose|Prévention et pratiques générales",
+        "tomate_septoriose|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-015",
+      "type": "confusion",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.5,
+      "latence_ms": 931.650600003195,
+      "top5": [
+        "tomate_saine|Ce qui peut ressembler à une maladie",
+        "tomate_mosaique|Symptômes",
+        "tomate_tylcv|Confusions possibles",
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_saine|À savoir"
+      ]
+    },
+    {
+      "id": "v2-016",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 898.6263000115287,
+      "top5": [
+        "tomate_mildiou|Symptômes",
+        "tomate_alternariose|Symptômes",
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_cladosporiose|Symptômes",
+        "tomate_mosaique|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-017",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 759.683700001915,
+      "top5": [
+        "tomate_mildiou|Confusions possibles",
+        "tomate_mildiou|À savoir",
+        "tomate_mildiou|Symptômes",
+        "tomate_mildiou|Conditions favorables",
+        "tomate_alternariose|Confusions possibles"
+      ]
+    },
+    {
+      "id": "v2-018",
+      "type": "conditions",
+      "langue": "en",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.5,
+      "latence_ms": 608.2332000078168,
+      "top5": [
+        "tomate_alternariose|Conditions favorables",
+        "tomate_mildiou|Conditions favorables",
+        "tomate_tache_bacterienne|Conditions favorables",
+        "tomate_cladosporiose|Conditions favorables",
+        "tomate_corynesporiose|Conditions favorables"
+      ]
+    },
+    {
+      "id": "v2-019",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.3333333333333333,
+      "latence_ms": 804.066700002295,
+      "top5": [
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_alternariose|Symptômes",
+        "tomate_septoriose|Symptômes",
+        "tomate_corynesporiose|Symptômes",
+        "tomate_alternariose|Confusions possibles"
+      ]
+    },
+    {
+      "id": "v2-020",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 865.8272999891778,
+      "top5": [
+        "tomate_septoriose|Symptômes",
+        "tomate_septoriose|Confusions possibles",
+        "tomate_septoriose|Conditions favorables",
+        "tomate_alternariose|Confusions possibles",
+        "tomate_mildiou|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-021",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 863.6805999994976,
+      "top5": [
+        "tomate_septoriose|Prévention et pratiques générales",
+        "tomate_tache_bacterienne|Prévention et pratiques générales",
+        "tomate_septoriose|À savoir",
+        "tomate_septoriose|Confusions possibles",
+        "tomate_saine|Surveillance et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-022",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.5,
+      "latence_ms": 1127.5530999992043,
+      "top5": [
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_corynesporiose|Symptômes",
+        "tomate_corynesporiose|Confusions possibles",
+        "tomate_septoriose|Symptômes",
+        "tomate_alternariose|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-023",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 1183.2423000014387,
+      "top5": [
+        "tomate_corynesporiose|Conditions favorables",
+        "tomate_corynesporiose|Symptômes",
+        "tomate_cladosporiose|Conditions favorables",
+        "tomate_corynesporiose|À savoir",
+        "tomate_corynesporiose|Confusions possibles"
+      ]
+    },
+    {
+      "id": "v2-024",
+      "type": "confusion",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 965.7428000064101,
+      "top5": [
+        "tomate_corynesporiose|Confusions possibles",
+        "tomate_corynesporiose|Symptômes",
+        "tomate_corynesporiose|Conditions favorables",
+        "tomate_corynesporiose|Prévention et pratiques générales",
+        "tomate_cladosporiose|Confusions possibles"
+      ]
+    },
+    {
+      "id": "v2-025",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.3333333333333333,
+      "latence_ms": 919.1258000064408,
+      "top5": [
+        "tomate_mosaique|Symptômes",
+        "tomate_alternariose|Symptômes",
+        "tomate_tylcv|Symptômes",
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_saine|Ce qui peut ressembler à une maladie"
+      ]
+    },
+    {
+      "id": "v2-026",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 740.6656999955885,
+      "top5": [
+        "tomate_tylcv|Conditions favorables",
+        "tomate_tylcv|Prévention et pratiques générales",
+        "tomate_tylcv|Confusions possibles",
+        "tomate_tylcv|Symptômes",
+        "tomate_tylcv|À savoir"
+      ]
+    },
+    {
+      "id": "v2-027",
+      "type": "prevention",
+      "langue": "en",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.5,
+      "latence_ms": 702.436999999918,
+      "top5": [
+        "tomate_acariens|Prévention et pratiques générales",
+        "tomate_tylcv|Prévention et pratiques générales",
+        "tomate_acariens|Conditions favorables",
+        "tomate_acariens|Symptômes",
+        "tomate_tache_bacterienne|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-028",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 593.3399999921676,
+      "top5": [
+        "tomate_saine|Aspect d'une plante saine",
+        "tomate_saine|À savoir",
+        "tomate_saine|Surveillance et pratiques générales",
+        "tomate_saine|Ce qui peut ressembler à une maladie",
+        "tomate_mosaique|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-029",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 819.5881000137888,
+      "top5": [
+        "tomate_saine|Ce qui peut ressembler à une maladie",
+        "tomate_tache_bacterienne|Symptômes",
+        "tomate_mosaique|Symptômes",
+        "tomate_alternariose|Symptômes",
+        "tomate_saine|À savoir"
+      ]
+    },
+    {
+      "id": "v2-030",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 894.6147000096971,
+      "top5": [
+        "tomate_saine|À savoir",
+        "tomate_saine|Aspect d'une plante saine",
+        "tomate_saine|Surveillance et pratiques générales",
+        "tomate_mildiou|Prévention et pratiques générales",
+        "tomate_tache_bacterienne|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-031",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 624.0185000060592,
+      "top5": [
+        "mais_rouille_commune|Symptômes",
+        "mais_rouille_commune|Confusions possibles",
+        "mais_cercosporiose|Confusions possibles",
+        "mais_rouille_commune|Conditions favorables",
+        "mais_cercosporiose|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-032",
+      "type": "conditions",
+      "langue": "en",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 620.2186000009533,
+      "top5": [
+        "mais_rouille_commune|Conditions favorables",
+        "mais_cercosporiose|Conditions favorables",
+        "mais_rouille_commune|Symptômes",
+        "mais_helminthosporiose|Conditions favorables",
+        "mais_rouille_commune|Confusions possibles"
+      ]
+    },
+    {
+      "id": "v2-033",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 706.7071999917971,
+      "top5": [
+        "mais_rouille_commune|Prévention et pratiques générales",
+        "mais_rouille_commune|À savoir",
+        "mais_rouille_commune|Conditions favorables",
+        "mais_rouille_commune|Symptômes",
+        "mais_rouille_commune|Confusions possibles"
+      ]
+    },
+    {
+      "id": "v2-034",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 727.6778999948874,
+      "top5": [
+        "mais_cercosporiose|Symptômes",
+        "mais_rouille_commune|Symptômes",
+        "mais_helminthosporiose|Symptômes",
+        "mais_cercosporiose|Confusions possibles",
+        "mais_saine|Aspect d'une plante saine"
+      ]
+    },
+    {
+      "id": "v2-035",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 866.7438999982551,
+      "top5": [
+        "mais_cercosporiose|Conditions favorables",
+        "mais_cercosporiose|Confusions possibles",
+        "mais_helminthosporiose|Conditions favorables",
+        "mais_cercosporiose|Symptômes",
+        "mais_cercosporiose|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-036",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 836.1470999952871,
+      "top5": [
+        "mais_cercosporiose|Prévention et pratiques générales",
+        "mais_cercosporiose|Confusions possibles",
+        "mais_helminthosporiose|Prévention et pratiques générales",
+        "mais_cercosporiose|À savoir",
+        "mais_cercosporiose|Conditions favorables"
+      ]
+    },
+    {
+      "id": "v2-037",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.5,
+      "latence_ms": 744.7333000018261,
+      "top5": [
+        "mais_cercosporiose|Symptômes",
+        "mais_helminthosporiose|Symptômes",
+        "mais_cercosporiose|Confusions possibles",
+        "mais_rouille_commune|Symptômes",
+        "mais_saine|Aspect d'une plante saine"
+      ]
+    },
+    {
+      "id": "v2-038",
+      "type": "confusion",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 848.0360999965342,
+      "top5": [
+        "mais_helminthosporiose|Confusions possibles",
+        "mais_cercosporiose|Confusions possibles",
+        "mais_cercosporiose|Prévention et pratiques générales",
+        "mais_cercosporiose|Symptômes",
+        "mais_helminthosporiose|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-039",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 952.2427000047173,
+      "top5": [
+        "mais_helminthosporiose|Prévention et pratiques générales",
+        "mais_cercosporiose|Prévention et pratiques générales",
+        "mais_helminthosporiose|À savoir",
+        "mais_helminthosporiose|Confusions possibles",
+        "mais_rouille_commune|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-040",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 689.5523999992292,
+      "top5": [
+        "mais_saine|Aspect d'une plante saine",
+        "mais_saine|À savoir",
+        "mais_saine|Ce qui peut ressembler à une maladie",
+        "tomate_saine|Aspect d'une plante saine",
+        "mais_rouille_commune|Symptômes"
+      ]
+    },
+    {
+      "id": "v2-041",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 930.0593000079971,
+      "top5": [
+        "mais_saine|Aspect d'une plante saine",
+        "mais_saine|Ce qui peut ressembler à une maladie",
+        "mais_rouille_commune|Symptômes",
+        "mais_saine|Ce qui peut ressembler à une maladie",
+        "mais_saine|À savoir"
+      ]
+    },
+    {
+      "id": "v2-042",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 815.522000004421,
+      "top5": [
+        "mais_saine|À savoir",
+        "mais_saine|Aspect d'une plante saine",
+        "cacao_sain|À savoir",
+        "mais_saine|Ce qui peut ressembler à une maladie",
+        "mais_saine|Surveillance et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-043",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 0.5,
+      "latence_ms": 611.9738999987021,
+      "top5": [
+        "cacao_foreur_cabosses|Symptômes",
+        "cacao_pourriture_brune|Symptômes",
+        "cacao_pourriture_brune|Conditions favorables",
+        "cacao_foreur_cabosses|Confusions possibles",
+        "cacao_sain|Ce qui peut ressembler à une maladie"
+      ]
+    },
+    {
+      "id": "v2-044",
+      "type": "conditions",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 719.9546999909217,
+      "top5": [
+        "cacao_pourriture_brune|Conditions favorables",
+        "cacao_pourriture_brune|Symptômes",
+        "cacao_pourriture_brune|Prévention et pratiques générales",
+        "cacao_pourriture_brune|Confusions possibles",
+        "cacao_pourriture_brune|À savoir"
+      ]
+    },
+    {
+      "id": "v2-045",
+      "type": "prevention",
+      "langue": "en",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 635.4523000045447,
+      "top5": [
+        "cacao_pourriture_brune|Prévention et pratiques générales",
+        "cacao_pourriture_brune|Symptômes",
+        "cacao_pourriture_brune|Conditions favorables",
+        "cacao_pourriture_brune|À savoir",
+        "cacao_foreur_cabosses|Prévention et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-046",
+      "type": "symptomes",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 727.6681999937864,
+      "top5": [
+        "cacao_foreur_cabosses|Symptômes",
+        "cacao_foreur_cabosses|Confusions possibles",
+        "cacao_pourriture_brune|Symptômes",
+        "cacao_sain|Ce qui peut ressembler à une maladie",
+        "cacao_pourriture_brune|Conditions favorables"
+      ]
+    },
+    {
+      "id": "v2-047",
+      "type": "prevention",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 801.0633999947459,
+      "top5": [
+        "cacao_foreur_cabosses|Prévention et pratiques générales",
+        "cacao_pourriture_brune|Prévention et pratiques générales",
+        "cacao_sain|Surveillance et pratiques générales",
+        "cacao_sain|Surveillance et pratiques générales",
+        "cacao_foreur_cabosses|À savoir"
+      ]
+    },
+    {
+      "id": "v2-048",
+      "type": "confusion",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 796.8261000060011,
+      "top5": [
+        "cacao_pourriture_brune|Confusions possibles",
+        "cacao_pourriture_brune|Symptômes",
+        "cacao_foreur_cabosses|Confusions possibles",
+        "cacao_pourriture_brune|Conditions favorables",
+        "cacao_pourriture_brune|À savoir"
+      ]
+    },
+    {
+      "id": "v2-049",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 637.6091999991331,
+      "top5": [
+        "cacao_sain|Aspect d'une plante saine",
+        "cacao_sain|À savoir",
+        "cacao_sain|Ce qui peut ressembler à une maladie",
+        "cacao_sain|Surveillance et pratiques générales",
+        "cacao_sain|Surveillance et pratiques générales"
+      ]
+    },
+    {
+      "id": "v2-050",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 637.8372000035597,
+      "top5": [
+        "cacao_sain|Ce qui peut ressembler à une maladie",
+        "cacao_sain|Aspect d'une plante saine",
+        "cacao_foreur_cabosses|Symptômes",
+        "cacao_pourriture_brune|Symptômes",
+        "cacao_foreur_cabosses|Confusions possibles"
+      ]
+    },
+    {
+      "id": "v2-051",
+      "type": "plante_saine",
+      "langue": "fr",
+      "hit_fiche": true,
+      "hit_section": true,
+      "rr": 1.0,
+      "latence_ms": 648.4626000019489,
+      "top5": [
+        "cacao_sain|Surveillance et pratiques générales",
+        "cacao_sain|Surveillance et pratiques générales",
+        "cacao_sain|Aspect d'une plante saine",
+        "cacao_sain|À savoir",
+        "cacao_foreur_cabosses|Prévention et pratiques générales"
+      ]
+    }
+  ]
+}
