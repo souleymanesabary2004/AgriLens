@@ -23,10 +23,12 @@ Format : Keep a Changelog. Versions : tags git (v1.0, puis v2-p0 à v2-p8, puis 
 - P1.3 : `embeddings.py` (six modèles, préfixes propres à chaque modèle, float32 forcé sur CPU, révisions figées), `retrieval_metrics.py` (Hit Rate@5 fiche et section, MRR, test des signes exact), `benchmark.py`, scripts `run_embedding_benchmark.py` et `analyze_embedding_benchmark.py`. 42 tests pour les métriques et le banc d'essai.
 - P1.3 : mesure de six modèles, deux essais chacun (12 mesures, toutes au commit 1915d0a sans modification locale), suivi dans MLflow. Résultats et rapport dans `07_rag_genai/eval/embedding_benchmark/`.
 - P1.3 : ADR 0003, choix de `Alibaba-NLP/gte-multilingual-base` (révision 6dde5e2e, 768 dimensions, fenêtre de 8192 tokens). Exclusion de MiniLM par une décision post-hoc, déclarée comme telle dans l'ADR.
+- Avant P1.4 : ADR 0004, choix de LangChain pour le RAG et de LangGraph pour l'agent (statut accepté, révisable).
 
 ### Choix de bibliothèques et d'outils (règle R6)
-- P1.3 : sentence-transformers 6.3.0, transformers 5.24.1, torch 2.15.0 (version CPU) et MLflow 3.17.1, figés dans requirements-v2.txt. Aucun framework d'orchestration (LlamaIndex, LangGraph) avant P1.14 : le pipeline P1.1 à P1.13 est écrit à la main.
+- P1.3 : sentence-transformers 6.3.0, transformers 5.24.1, torch 2.15.0 (version CPU) et MLflow 3.17.1, figés dans requirements-v2.txt. Jusqu'à P1.3, le pipeline est écrit à la main ; à partir de P1.4, le RAG utilise LangChain (voir l'ADR 0004).
 - P1.3 : MLflow introduit en P1.3 et non en P1.10, car le benchmark fait 12 runs à comparer.
+- Avant P1.4 : LangChain (RAG) et LangGraph (agent, P2) retenus ; LlamaIndex non retenu. Versions à figer dans requirements-v2.txt à P1.4 (ADR 0004).
 
 ### Écarts au plan (règle R7 : prévu / fait / pourquoi)
 - MLflow : prévu en P1.10. Fait en P1.3. Pourquoi : le benchmark fait 12 mesures à comparer et à retrouver ; les noter à la main aurait été plus risqué.
@@ -37,6 +39,7 @@ Format : Keep a Changelog. Versions : tags git (v1.0, puis v2-p0 à v2-p8, puis 
 - Précision numérique : float32 forcé sur CPU (correction du commit 96de022). Pourquoi : comparer six modèles dans des précisions différentes n'aurait pas été équitable.
 - Exclusion de MiniLM : prévu, appliquer la règle de l'ADR 0002 telle qu'écrite, qui aboutissait à MiniLM (le plus rapide parmi six finalistes à égalité statistique). Fait : MiniLM exclu par une décision post-hoc, prise après avoir vu les résultats et déclarée comme telle dans l'ADR 0003. Pourquoi : il tronque 40 passages sur 84 et perd 8 questions sur la section sans en gagner aucune (p ≈ 0,008).
 - Seuil de latence de 15 % (ADR 0002) : jugé trop serré. Pourquoi : la latence sur CPU varie avec la charge de la machine (jusqu'à 26 % entre deux essais). Il n'a pas été déterminant : gte-base est au moins 2,5 fois plus rapide que les autres modèles restants.
+- Frameworks : prévu, écrire à la main P1.1 à P1.13 puis comparer avec LlamaIndex en P1.14. Fait : P1.1 à P1.3 à la main, puis LangChain dès P1.4 ; P1.14 supprimée. Pourquoi : compatibilité avec LangGraph (même écosystème), flexibilité des composants et industrialisation ; la réécriture de composants standard n'apporte pas de valeur au système livré (ADR 0004).
 
 ### Modifié
 - P0.2 : .gitignore durci (secrets, poids de modèles, données personnelles).
