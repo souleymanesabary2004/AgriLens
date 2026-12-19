@@ -24,11 +24,15 @@ Format : Keep a Changelog. Versions : tags git (v1.0, puis v2-p0 à v2-p8, puis 
 - P1.3 : mesure de six modèles, deux essais chacun (12 mesures, toutes au commit 1915d0a sans modification locale), suivi dans MLflow. Résultats et rapport dans `07_rag_genai/eval/embedding_benchmark/`.
 - P1.3 : ADR 0003, choix de `Alibaba-NLP/gte-multilingual-base` (révision 6dde5e2e, 768 dimensions, fenêtre de 8192 tokens). Exclusion de MiniLM par une décision post-hoc, déclarée comme telle dans l'ADR.
 - Avant P1.4 : ADR 0004, choix de LangChain pour le RAG et de LangGraph pour l'agent (statut accepté, révisable).
+- P1.4 : `src/agrilens/genai/store.py` (ChromaDB pilotée par LangChain), `scripts/index_corpus.py` (index de 84 passages dans `07_rag_genai/index`, hors Git et régénérable en 28 s) et `13_tests/test_store.py` (8 tests avec de faux vecteurs, ignorés dans la CI).
+- P1.4 : test de contrat `scripts/check_store_contract.py`, règle de réussite écrite avant la mesure. Résultat : contrat tenu. Chroma retrouve Hit Rate@5 fiche 51/51, section 51/51, MRR 0,912, comme P1.3 ; les 51 top5 sont identiques à ceux de P1.3, dans le même ordre ; les 84 vecteurs de LangChain égalent ceux de P1.3 à six décimales (cosinus 1,000000). Résultat dans `07_rag_genai/eval/store_contract_p1_4.json`.
 
 ### Choix de bibliothèques et d'outils (règle R6)
 - P1.3 : sentence-transformers 6.3.0, transformers 5.24.1, torch 2.15.0 (version CPU) et MLflow 3.17.1, figés dans requirements-v2.txt. Jusqu'à P1.3, le pipeline est écrit à la main ; à partir de P1.4, le RAG utilise LangChain (voir l'ADR 0004).
 - P1.3 : MLflow introduit en P1.3 et non en P1.10, car le benchmark fait 12 runs à comparer.
-- Avant P1.4 : LangChain (RAG) et LangGraph (agent, P2) retenus ; LlamaIndex non retenu. Versions à figer dans requirements-v2.txt à P1.4 (ADR 0004).
+- Avant P1.4 : LangChain (RAG) et LangGraph (agent, P2) retenus ; LlamaIndex non retenu. Versions figées à P1.4 dans requirements-v2.txt : langchain 1.7.0, langchain-core 1.9.5, langchain-chroma 1.2.0, langchain-huggingface 1.3.0, langgraph 1.3.4, chromadb 1.5.9 (ADR 0004). L'installation a aussi mis à jour pydantic (2.14.1 vers 2.14.4) et opentelemetry (1.45.1 vers 1.46.2) ; les 264 tests passent.
+- P1.4 : réglages de Chroma imposés dans `store.py` : distance cosinus (le défaut de Chroma est L2), télémétrie anonyme désactivée, vecteurs toujours fournis par notre modèle gte-base (sans modèle fourni, Chroma utiliserait le sien), identifiants de passages stables (indexer deux fois ne crée pas de doublons).
+- P1.4 : LangChain remplace les retours à la ligne par des espaces avant d'encoder, ce que notre code de P1.3 ne faisait pas. Mesuré : aucun effet sur les vecteurs de gte-base.
 
 ### Écarts au plan (règle R7 : prévu / fait / pourquoi)
 - MLflow : prévu en P1.10. Fait en P1.3. Pourquoi : le benchmark fait 12 mesures à comparer et à retrouver ; les noter à la main aurait été plus risqué.

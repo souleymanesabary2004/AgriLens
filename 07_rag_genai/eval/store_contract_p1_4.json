@@ -1,0 +1,30 @@
+{
+  "verdict": "tenu",
+  "n_questions": 51,
+  "reference_p1_3": {
+    "hit_fiche": 51,
+    "hit_section": 51,
+    "mrr_fiche": 0.9117647058823529
+  },
+  "chroma": {
+    "hit_fiche": 51,
+    "hit_section": 51,
+    "mrr_fiche": 0.9117647058823529
+  },
+  "langchain_numpy": {
+    "hit_fiche": 51,
+    "hit_section": 51,
+    "mrr_fiche": 0.9117647058823529
+  },
+  "cosinus_vecteurs": {
+    "min": 1.0,
+    "moyen": 1.0,
+    "max": 1.0000001192092896,
+    "n_sous_0_9999": 0
+  },
+  "top5": {
+    "meme_ordre": 51,
+    "memes_passages": 51,
+    "questions_differentes": []
+  }
+}
