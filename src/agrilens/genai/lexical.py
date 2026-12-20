@@ -9,10 +9,11 @@ dependance ``rank-bm25``, au lieu de ``BM25Retriever`` de LangChain :
 - son pretraitement par defaut decoupe sur les espaces, sans minuscules ni
   accents, ce qui ne convient pas au francais.
 
-Ce fichier contient deux choses :
+Ce fichier contient trois choses :
 
 - ``tokenize`` : decoupe un texte en mots comparables (minuscules, sans accents),
-  avec en option le retrait des mots vides (``MOTS_VIDES_FR``) ;
+  avec en option le retrait de mots vides ;
+- ``normaliser_mots_vides`` : met une liste de mots vides externe dans la meme forme ;
 - ``Bm25Index`` : classe les passages selon les mots de la question.
 
 La fusion avec la recherche par vecteurs (recherche hybride) est une etape
@@ -26,7 +27,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
 # Reglages classiques de BM25 (valeurs par defaut de rank_bm25).
@@ -34,31 +35,6 @@ K1 = 1.5
 B = 0.75
 
 _MOT = re.compile(r"[a-z0-9]{2,}")
-
-# Mots vides francais (option, desactivee par defaut), ecrits sans accents car ils
-# sont compares apres la normalisation. Choix volontaires :
-# - les mots de negation et d'opposition (pas, sans, ne, non, plus, moins, contre)
-#   sont GARDES : "sans traitement" et "pas de traitement" changent le sens ;
-# - les mots de lieu et de temps (sur, sous, avant, apres, ete...) sont GARDES :
-#   "ete" est aussi la saison, importante en agriculture.
-MOTS_VIDES_FR = frozenset(
-    {
-        # articles et determinants
-        "le", "la", "les", "un", "une", "des", "du", "de", "au", "aux", "ce", "ces",
-        "cet", "cette", "son", "sa", "ses", "leur", "leurs", "mon", "mes", "ton",
-        "tes", "notre", "nos", "votre", "vos",
-        # pronoms
-        "il", "elle", "ils", "elles", "on", "nous", "vous", "je", "tu", "qui", "que",
-        "quoi", "dont", "se", "ca", "cela", "ceci", "celui", "celle", "ceux", "celles",
-        # prepositions et conjonctions simples
-        "et", "ou", "mais", "donc", "or", "ni", "car", "si", "en", "dans", "par",
-        "pour", "avec", "chez", "entre", "vers", "comme", "lorsque", "alors", "ainsi",
-        # etre et avoir (formes courantes)
-        "est", "sont", "etre", "etait", "sera", "fut", "ont", "avoir", "avait",
-        # mots de question
-        "comment", "quel", "quelle", "quels", "quelles", "quand", "pourquoi",
-    }
-)  # fmt: skip
 _LIGATURES = str.maketrans({"\u0153": "oe", "\u00e6": "ae"})
 
 
@@ -68,8 +44,8 @@ def tokenize(texte: str, mots_vides: frozenset[str] | None = None) -> list[str]:
     Les accents sont retires (e accent aigu devient e) et les ligatures
     (oe, ae) sont developpees. Les mots d'une seule lettre (l', d', a...) sont
     ignores : "Rouille du Ble, a l'oeuf !" donne ["rouille", "du", "ble", "oeuf"].
-    Si ``mots_vides`` est fourni (par exemple MOTS_VIDES_FR), ces mots sont retires :
-    la meme liste doit servir pour les passages et pour la question.
+    Si ``mots_vides`` est fourni (liste deja normalisee, voir ``normaliser_mots_vides``),
+    ces mots sont retires : la meme liste doit servir pour les passages et la question.
     """
     bas = texte.casefold().translate(_LIGATURES)
     decompose = unicodedata.normalize("NFKD", bas)
@@ -78,6 +54,17 @@ def tokenize(texte: str, mots_vides: frozenset[str] | None = None) -> list[str]:
     if mots_vides:
         mots = [m for m in mots if m not in mots_vides]
     return mots
+
+
+def normaliser_mots_vides(mots: Iterable[str]) -> frozenset[str]:
+    """Passe une liste de mots vides externe (NLTK par exemple) dans notre normalisation.
+
+    Les listes externes ont des accents et des majuscules ("ete" y est ecrit avec
+    un accent) : pour qu'elles correspondent aux mots des passages, elles doivent
+    subir exactement la meme transformation que les textes. Les mots d'une seule
+    lettre disparaissent, comme dans ``tokenize``.
+    """
+    return frozenset(mot for m in mots for mot in tokenize(m))
 
 
 @dataclass(frozen=True)

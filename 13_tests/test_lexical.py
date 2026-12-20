@@ -7,7 +7,7 @@ ou le paquet est absent.
 
 import pytest
 
-from agrilens.genai.lexical import MOTS_VIDES_FR, Bm25Index, tokenize
+from agrilens.genai.lexical import Bm25Index, normaliser_mots_vides, tokenize
 
 CORPUS = {
     "rouille": "Rouille jaune du bl\u00e9 : pustules jaunes sur les feuilles",
@@ -39,22 +39,25 @@ def test_tokenize_chiffres_gardes_et_texte_vide():
 
 # --- mots vides --------------------------------------------------------------
 
+MOTS_VIDES_TEST = frozenset({"le", "la", "les", "de", "du", "des", "sur", "et"})
+
 
 def test_tokenize_sans_mots_vides_par_defaut():
     assert tokenize("la rouille du bl\u00e9") == ["la", "rouille", "du", "ble"]
 
 
 def test_tokenize_avec_mots_vides():
-    assert tokenize("la rouille du bl\u00e9", MOTS_VIDES_FR) == ["rouille", "ble"]
+    assert tokenize("la rouille du bl\u00e9", MOTS_VIDES_TEST) == ["rouille", "ble"]
 
 
-@pytest.mark.parametrize("mot", ["pas", "sans", "ne", "non", "plus", "moins", "contre", "ete"])
-def test_mots_vides_gardent_les_mots_qui_changent_le_sens(mot):
-    assert mot not in MOTS_VIDES_FR
+def test_normaliser_mots_vides_accents_majuscules_et_lettres_seules():
+    liste = ["\u00e9t\u00e9", "M\u00caME", "\u00e0", "l", "qu", "\u00e9taient"]
+    assert normaliser_mots_vides(liste) == frozenset({"ete", "meme", "qu", "etaient"})
 
 
-def test_mots_vides_sont_sans_accent_ni_majuscule():
-    assert all(m == tokenize(m)[0] and len(m) >= 2 for m in MOTS_VIDES_FR)
+def test_liste_normalisee_retire_les_mots_accentues_des_passages():
+    brute = normaliser_mots_vides(["\u00e9t\u00e9"])
+    assert tokenize("En \u00e9t\u00e9, le bl\u00e9", brute) == ["en", "le", "ble"]
 
 
 # --- BM25 ----------------------------------------------------------------------
@@ -106,14 +109,14 @@ def test_bm25_construction_invalide():
 
 def test_bm25_avec_mots_vides_une_question_de_mots_vides_ne_renvoie_rien():
     pytest.importorskip("rank_bm25")
-    index = Bm25Index(list(CORPUS), list(CORPUS.values()), mots_vides=MOTS_VIDES_FR)
+    index = Bm25Index(list(CORPUS), list(CORPUS.values()), mots_vides=MOTS_VIDES_TEST)
     assert index.search("le de la") == []
     assert index.search("pustules")[0].chunk_id == "rouille"
 
 
 def test_bm25_mots_vides_appliques_aux_passages_et_a_la_question():
     pytest.importorskip("rank_bm25")
-    avec = Bm25Index(list(CORPUS), list(CORPUS.values()), mots_vides=MOTS_VIDES_FR)
+    avec = Bm25Index(list(CORPUS), list(CORPUS.values()), mots_vides=MOTS_VIDES_TEST)
     sans = Bm25Index(list(CORPUS), list(CORPUS.values()))
     assert [h.chunk_id for h in sans.search("de")] != []
     assert avec.search("de") == []

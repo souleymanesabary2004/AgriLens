@@ -18,3 +18,5 @@ chromadb==1.5.9
 
 # P1.5 Recherche par mots BM25 (ADR 0005)
 rank-bm25==0.2.2
+# P1.5 Mesure des mots vides (scripts/measure_lexical.py), pas utilise par l'application
+nltk==3.10.4
