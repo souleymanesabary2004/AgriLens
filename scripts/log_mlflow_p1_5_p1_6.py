@@ -1,13 +1,15 @@
-"""Enregistre dans MLflow les mesures P1.5 (recherche lexicale) et P1.6 (recherche hybride).
+"""Enregistre dans MLflow les mesures P1.5 (lexicale), P1.6 (hybride) et P1.6 bis (termes exacts).
 
-Ce script ne refait AUCUNE mesure : il lit les deux fichiers de resultats deja ecrits par
-scripts/measure_lexical.py et scripts/measure_hybrid.py, et cree un run MLflow par systeme
-mesure. Il ne charge aucun modele. Les fichiers JSON restent la source ; MLflow sert a les
-retrouver et a les comparer dans une meme interface.
+Ce script ne refait AUCUNE mesure : il lit les fichiers de resultats deja ecrits par
+scripts/measure_lexical.py, scripts/measure_hybrid.py et scripts/measure_exact_terms.py, et
+cree un run MLflow par systeme mesure. Il ne charge aucun modele. Les fichiers JSON restent
+la source ; MLflow sert a les retrouver et a les comparer dans une meme interface.
 
 Runs crees (experience "p1-recherche-lexicale-hybride") :
 - p1-5-lexicale-A-sans-mots-vides et p1-5-lexicale-B-liste-nltk (regle ecrite avant la mesure) ;
-- p1-6-semantique, p1-6-lexicale et p1-6-hybride (regle ecrite avant la mesure).
+- p1-6-semantique, p1-6-lexicale et p1-6-hybride (regle ecrite avant la mesure) ;
+- p1-6bis-semantique, p1-6bis-lexicale et p1-6bis-hybride, sur le jeu de 42 questions a termes
+  exacts (regle ecrite avant la mesure), si son fichier de resultats existe.
 
 Chaque run garde en etiquette le commit qui contient la regle ecrite avant la mesure.
 Relancer le script ne cree pas de doublon : un run qui existe deja est ignore.
@@ -27,11 +29,13 @@ RACINE = Path(__file__).resolve().parents[1]
 EVAL = RACINE / "07_rag_genai" / "eval"
 LEXICALE = EVAL / "lexical_p1_5.json"
 HYBRIDE = EVAL / "hybrid_p1_6.json"
+EXACTS = EVAL / "exact_terms_p1_6bis.json"
 EXPERIENCE = "p1-recherche-lexicale-hybride"
 BASE_MLFLOW = RACINE / "mlflow.db"
 ARTEFACTS_MLFLOW = RACINE / "mlartifacts" / EXPERIENCE
 COMMIT_REGLE_P1_5 = "df93238"
 COMMIT_REGLE_P1_6 = "a5bd188"
+COMMIT_REGLE_P1_6BIS = "c3dbf07"
 
 
 def metriques_numeriques(resume: dict) -> dict[str, float]:
@@ -41,6 +45,50 @@ def metriques_numeriques(resume: dict) -> dict[str, float]:
         for cle, valeur in resume.items()
         if isinstance(valeur, int | float) and not isinstance(valeur, bool)
     }
+
+
+def runs_termes_exacts() -> list[dict]:
+    """Runs du jeu a termes exacts (P1.6 bis), seulement si son fichier de resultats existe."""
+    if not EXACTS.exists():
+        return []
+    exacts = json.loads(EXACTS.read_text(encoding="utf-8"))
+    reglages = exacts["reglages"]
+    commun = {
+        "jeu": "exact_terms_v1",
+        "n_questions": exacts["n_questions"],
+        "k": reglages["k"],
+        "constante_fusion": reglages["constante"],
+        "profondeur": reglages["profondeur"],
+        "poids": str(reglages["poids"]),
+    }
+    etiquettes = {
+        "etape": "P1.6 bis",
+        "commit_regle_ecrite_avant_mesure": COMMIT_REGLE_P1_6BIS,
+        "contrat": exacts["contrat"]["verdict"],
+        "jeu_sature": str(exacts["jeu_sature"]),
+        "verdict_gain": exacts["verdict_gain"],
+    }
+    systemes = [
+        ("semantique", "semantique gte-base dans Chroma"),
+        ("lexicale", "lexicale BM25 sans mots vides"),
+        ("hybride", "hybride par rangs reciproques"),
+    ]
+    runs = []
+    for cle, libelle in systemes:
+        metriques = metriques_numeriques(exacts[cle])
+        for sous_type, resume in exacts["par_sous_type"].items():
+            for nom, valeur in metriques_numeriques(resume[cle]).items():
+                metriques[f"{nom}_{sous_type}"] = valeur
+        runs.append(
+            {
+                "nom": f"p1-6bis-{cle}",
+                "parametres": {**commun, "systeme": libelle},
+                "metriques": metriques,
+                "etiquettes": etiquettes,
+                "fichier": EXACTS,
+            }
+        )
+    return runs
 
 
 def construire_runs() -> list[dict]:
@@ -111,6 +159,7 @@ def construire_runs() -> list[dict]:
             "etiquettes": etiquettes_p1_6,
             "fichier": HYBRIDE,
         },
+        *runs_termes_exacts(),
     ]
 
 
