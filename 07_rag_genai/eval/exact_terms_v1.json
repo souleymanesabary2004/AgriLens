@@ -1,0 +1,605 @@
+{
+  "nom": "termes_exacts_v1",
+  "description": "42 questions a termes exacts (3 par fiche de maladie ou de ravageur), ecrites avant toute mesure de la recherche lexicale ou hybride sur ce jeu. Jeu separe de la validation et du test.",
+  "questions": [
+    {
+      "id": "x2-001",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que sait-on du cocoa pod borer et des dégâts de ses larves dans les cabosses ?",
+      "fiches_attendues": [
+        "cacao_foreur_cabosses"
+      ],
+      "termes": [
+        "cocoa",
+        "borer",
+        "larves"
+      ]
+    },
+    {
+      "id": "x2-002",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment reconnaître des papillons de foreur dans une plantation de cacao ?",
+      "fiches_attendues": [
+        "cacao_foreur_cabosses"
+      ],
+      "termes": [
+        "foreur",
+        "papillons"
+      ]
+    },
+    {
+      "id": "x2-003",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Quelles mesures de prévention appliquer contre le foreur des cabosses ?",
+      "fiches_attendues": [
+        "cacao_foreur_cabosses"
+      ],
+      "termes": [
+        "foreur"
+      ]
+    },
+    {
+      "id": "x2-004",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que le black pod du cacaoyer ?",
+      "fiches_attendues": [
+        "cacao_pourriture_brune"
+      ],
+      "termes": [
+        "black"
+      ]
+    },
+    {
+      "id": "x2-005",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment se disséminent les spores de la pourriture brune des cabosses ?",
+      "fiches_attendues": [
+        "cacao_pourriture_brune"
+      ],
+      "termes": [
+        "disséminent"
+      ]
+    },
+    {
+      "id": "x2-006",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Des chancres sur le tronc peuvent-ils venir de la pourriture brune ?",
+      "fiches_attendues": [
+        "cacao_pourriture_brune"
+      ],
+      "termes": [
+        "chancres"
+      ]
+    },
+    {
+      "id": "x2-007",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que signifie gray leaf spot sur le maïs ?",
+      "fiches_attendues": [
+        "mais_cercosporiose"
+      ],
+      "termes": [
+        "gray"
+      ]
+    },
+    {
+      "id": "x2-008",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment éliminer l'inoculum de la cercosporiose du maïs ?",
+      "fiches_attendues": [
+        "mais_cercosporiose"
+      ],
+      "termes": [
+        "inoculum"
+      ]
+    },
+    {
+      "id": "x2-009",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Les lésions de cercosporiose se voient-elles mieux à contre-jour ?",
+      "fiches_attendues": [
+        "mais_cercosporiose"
+      ],
+      "termes": [
+        "contre-jour"
+      ]
+    },
+    {
+      "id": "x2-010",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment reconnaître la northern corn leaf blight ?",
+      "fiches_attendues": [
+        "mais_helminthosporiose"
+      ],
+      "termes": [
+        "northern",
+        "corn"
+      ]
+    },
+    {
+      "id": "x2-011",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que sont les taches en forme de cigare sur les feuilles de maïs ?",
+      "fiches_attendues": [
+        "mais_helminthosporiose"
+      ],
+      "termes": [
+        "cigare"
+      ]
+    },
+    {
+      "id": "x2-012",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Quelle différence entre l'helminthosporiose et une flétrissure ?",
+      "fiches_attendues": [
+        "mais_helminthosporiose"
+      ],
+      "termes": [
+        "helminthosporiose",
+        "flétrissure"
+      ]
+    },
+    {
+      "id": "x2-013",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que la common rust du maïs ?",
+      "fiches_attendues": [
+        "mais_rouille_commune"
+      ],
+      "termes": [
+        "common",
+        "rust"
+      ]
+    },
+    {
+      "id": "x2-014",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Des pustules couleur cannelle sur du maïs : de quelle maladie s'agit-il ?",
+      "fiches_attendues": [
+        "mais_rouille_commune"
+      ],
+      "termes": [
+        "cannelle"
+      ]
+    },
+    {
+      "id": "x2-015",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Quelle différence entre la rouille commune et la rouille polysora ?",
+      "fiches_attendues": [
+        "mais_rouille_commune"
+      ],
+      "termes": [
+        "polysora"
+      ]
+    },
+    {
+      "id": "x2-016",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment reconnaître les spider mites sur tomate ?",
+      "fiches_attendues": [
+        "tomate_acariens"
+      ],
+      "termes": [
+        "spider",
+        "mites"
+      ]
+    },
+    {
+      "id": "x2-017",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que sont les tétranyques et comment les détecter ?",
+      "fiches_attendues": [
+        "tomate_acariens"
+      ],
+      "termes": [
+        "tétranyques"
+      ]
+    },
+    {
+      "id": "x2-018",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Quels prédateurs naturels limitent les acariens de la tomate ?",
+      "fiches_attendues": [
+        "tomate_acariens"
+      ],
+      "termes": [
+        "prédateurs"
+      ]
+    },
+    {
+      "id": "x2-019",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que l'early blight de la tomate ?",
+      "fiches_attendues": [
+        "tomate_alternariose"
+      ],
+      "termes": [
+        "early"
+      ]
+    },
+    {
+      "id": "x2-020",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Pourquoi l'alternariose forme-t-elle des anneaux sur les feuilles ?",
+      "fiches_attendues": [
+        "tomate_alternariose"
+      ],
+      "termes": [
+        "anneaux"
+      ]
+    },
+    {
+      "id": "x2-021",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que se passe-t-il au collet de la tomate dans l'alternariose ?",
+      "fiches_attendues": [
+        "tomate_alternariose"
+      ],
+      "termes": [
+        "collet"
+      ]
+    },
+    {
+      "id": "x2-022",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que le leaf mold de la tomate ?",
+      "fiches_attendues": [
+        "tomate_cladosporiose"
+      ],
+      "termes": [
+        "mold"
+      ]
+    },
+    {
+      "id": "x2-023",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment reconnaître la cladosporiose sur les feuilles de tomate ?",
+      "fiches_attendues": [
+        "tomate_cladosporiose"
+      ],
+      "termes": [
+        "cladosporiose"
+      ]
+    },
+    {
+      "id": "x2-024",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Un duvet de couleur olive sous les feuilles de tomate : que dois-je penser ?",
+      "fiches_attendues": [
+        "tomate_cladosporiose"
+      ],
+      "termes": [
+        "olive"
+      ]
+    },
+    {
+      "id": "x2-025",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Quels sont les symptômes de la corynesporiose de la tomate ?",
+      "fiches_attendues": [
+        "tomate_corynesporiose"
+      ],
+      "termes": [
+        "corynesporiose"
+      ]
+    },
+    {
+      "id": "x2-026",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "À quoi ressemblent les fructifications de la corynesporiose ?",
+      "fiches_attendues": [
+        "tomate_corynesporiose"
+      ],
+      "termes": [
+        "fructifications"
+      ]
+    },
+    {
+      "id": "x2-027",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Quel climat favorise la corynesporiose ?",
+      "fiches_attendues": [
+        "tomate_corynesporiose"
+      ],
+      "termes": [
+        "corynesporiose",
+        "climat"
+      ]
+    },
+    {
+      "id": "x2-028",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que le late blight de la tomate ?",
+      "fiches_attendues": [
+        "tomate_mildiou"
+      ],
+      "termes": [
+        "late"
+      ]
+    },
+    {
+      "id": "x2-029",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Pourquoi les tiges de tomate brunissent-elles avec le mildiou ?",
+      "fiches_attendues": [
+        "tomate_mildiou"
+      ],
+      "termes": [
+        "brunissent"
+      ]
+    },
+    {
+      "id": "x2-030",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que la frange claire autour des taches de mildiou ?",
+      "fiches_attendues": [
+        "tomate_mildiou"
+      ],
+      "termes": [
+        "frange"
+      ]
+    },
+    {
+      "id": "x2-031",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que le tobamovirus de la tomate ?",
+      "fiches_attendues": [
+        "tomate_mosaique"
+      ],
+      "termes": [
+        "tobamovirus"
+      ]
+    },
+    {
+      "id": "x2-032",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que signifie ToMV ?",
+      "fiches_attendues": [
+        "tomate_mosaique"
+      ],
+      "termes": [
+        "tomv"
+      ]
+    },
+    {
+      "id": "x2-033",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "La mosaïque de la tomate guérit-elle d'elle-même ?",
+      "fiches_attendues": [
+        "tomate_mosaique"
+      ],
+      "termes": [
+        "mosaïque",
+        "guérit"
+      ]
+    },
+    {
+      "id": "x2-034",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment reconnaître la septoria sur tomate ?",
+      "fiches_attendues": [
+        "tomate_septoriose"
+      ],
+      "termes": [
+        "septoria"
+      ]
+    },
+    {
+      "id": "x2-035",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que sont les pycnides visibles sur les taches de septoriose ?",
+      "fiches_attendues": [
+        "tomate_septoriose"
+      ],
+      "termes": [
+        "pycnides"
+      ]
+    },
+    {
+      "id": "x2-036",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment la septoriose remonte-t-elle sur la plante ?",
+      "fiches_attendues": [
+        "tomate_septoriose"
+      ],
+      "termes": [
+        "remonte"
+      ]
+    },
+    {
+      "id": "x2-037",
+      "type": "termes_exacts",
+      "sous_type": "nom_anglais",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Qu'est-ce que la bacterial spot de la tomate ?",
+      "fiches_attendues": [
+        "tomate_tache_bacterienne"
+      ],
+      "termes": [
+        "bacterial"
+      ]
+    },
+    {
+      "id": "x2-038",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Des croûtes sur les fruits de tomate : est-ce la tache bactérienne ?",
+      "fiches_attendues": [
+        "tomate_tache_bacterienne"
+      ],
+      "termes": [
+        "croûtes"
+      ]
+    },
+    {
+      "id": "x2-039",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment l'aspersion et l'arrosage favorisent-ils la tache bactérienne ?",
+      "fiches_attendues": [
+        "tomate_tache_bacterienne"
+      ],
+      "termes": [
+        "aspersion",
+        "arrosage"
+      ]
+    },
+    {
+      "id": "x2-040",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Que signifie TYLCV ?",
+      "fiches_attendues": [
+        "tomate_tylcv"
+      ],
+      "termes": [
+        "tylcv"
+      ]
+    },
+    {
+      "id": "x2-041",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Comment les aleurodes transmettent-ils l'enroulement de la tomate ?",
+      "fiches_attendues": [
+        "tomate_tylcv"
+      ],
+      "termes": [
+        "aleurodes",
+        "enroulement"
+      ]
+    },
+    {
+      "id": "x2-042",
+      "type": "termes_exacts",
+      "sous_type": "autre_terme",
+      "langue": "fr",
+      "answerable": true,
+      "question": "Pourquoi les feuilles de tomate prennent-elles une forme de cuillère ?",
+      "fiches_attendues": [
+        "tomate_tylcv"
+      ],
+      "termes": [
+        "cuillère"
+      ]
+    }
+  ]
+}
