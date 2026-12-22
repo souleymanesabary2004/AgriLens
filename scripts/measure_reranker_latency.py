@@ -75,7 +75,12 @@ def charger_modele(identifiant: str) -> tuple[object, object, dict]:
         identifiant, trust_remote_code=False
     ).eval()
     infos["chargement_s"] = time.perf_counter() - debut
-    infos["revision"] = getattr(modele.config, "_commit_hash", None)
+    try:
+        from huggingface_hub import model_info
+
+        infos["revision"] = model_info(identifiant).sha
+    except OSError:
+        infos["revision"] = getattr(modele.config, "_commit_hash", None)
     return tokeniseur, modele, infos
 
 
@@ -146,7 +151,10 @@ def main() -> int:
     print(f"    revision chargee : {infos['revision']}")
     print(f"    fils de calcul utilises : {infos['threads_torch']}")
 
-    noter(tokeniseur, modele, [(questions[0], p) for p in passages])  # echauffement
+    print("\n[1 bis] Sonde de temps (pour voir si le calcul avance)")
+    for nombre in (1, 5, len(passages)):
+        sonde = noter(tokeniseur, modele, [(questions[0], p) for p in passages[:nombre]])
+        print(f"    {nombre:>2} paire(s) : {sonde['duree_s']:.2f} s", flush=True)
     durees: list[float] = []
     longueurs: list[int] = []
     scores_ok = True
@@ -155,6 +163,7 @@ def main() -> int:
         for _ in range(REPETITIONS):
             mesure = noter(tokeniseur, modele, paires)
             durees.append(mesure["duree_s"])
+            print(f"    mesure {len(durees):>2}/15 : {mesure['duree_s']:.2f} s", flush=True)
             longueurs.extend(mesure["longueurs"])
             scores_ok = scores_ok and all(abs(s) < 1e6 and s == s for s in mesure["scores"])
 
