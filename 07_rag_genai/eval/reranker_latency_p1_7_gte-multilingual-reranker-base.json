@@ -1,0 +1,30 @@
+{
+  "infos": {
+    "modele": "Alibaba-NLP/gte-multilingual-reranker-base",
+    "trust_remote_code": false,
+    "poids_safetensors": true,
+    "poids_pickle": false,
+    "chargement_s": 13.166757700033486,
+    "revision": "9ba3cad4568fc0c9299265c963d1eb11df23840d",
+    "threads_torch": 4
+  },
+  "reglage": {
+    "paires": 20,
+    "questions": 5,
+    "repetitions": 3,
+    "longueur_max": 512,
+    "seuil_s": 2.0
+  },
+  "temps": {
+    "mediane_s": 130.30522290000226,
+    "moyenne_s": 136.58469429333928,
+    "min_s": 121.59178070002235,
+    "max_s": 166.92306340002688,
+    "n_mesures": 15
+  },
+  "longueur_moyenne_jetons": 154.9,
+  "longueur_max_jetons": 254,
+  "scores_valides": true,
+  "dans_le_seuil": false,
+  "repli": "antoinelouis/crossencoder-me5-small-mmarcoFR"
+}

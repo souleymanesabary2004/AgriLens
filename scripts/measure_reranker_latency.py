@@ -27,7 +27,9 @@ Aucune autre condition de decision. Cette mesure ne dit rien de la qualite du re
 sera mesuree plus tard sur le rang de la bonne fiche, avec sa propre regle ecrite d'avance.
 
 Usage : python scripts/measure_reranker_latency.py [identifiant du modele]
-Code de sortie : 0 si la mediane est dans le seuil, 1 sinon ou en cas d'echec de chargement.
+Code de sortie : 0 si la mediane est dans le seuil ou si le modele mesure est le repli (aucune
+regle ne prevoit de suite apres lui), 1 si le seuil est depasse par le modele principal, ou en
+cas d'echec de chargement.
 """
 
 from __future__ import annotations
@@ -180,9 +182,13 @@ def main() -> int:
     print(f"    scores valides (nombres finis) : {scores_ok}")
 
     dans_le_seuil = temps["mediane_s"] <= SEUIL_S
+    est_repli = modele_id == REPLI
     print(f"\n[3] REGLE : mediane {temps['mediane_s']:.2f} s contre seuil {SEUIL_S} s")
     if dans_le_seuil:
         print(f"    VERDICT : {modele_id} est conserve")
+    elif est_repli:
+        print("    VERDICT : modele de repli, dernier recours de la regle : retenu par la regle.")
+        print("    L'ecart au seuil est releve, a documenter (ADR) : il ne change pas le choix.")
     else:
         print(f"    VERDICT : seuil depasse, repli sur {REPLI} (relancer ce script avec lui)")
 
@@ -202,6 +208,7 @@ def main() -> int:
                 "longueur_max_jetons": max(longueurs),
                 "scores_valides": scores_ok,
                 "dans_le_seuil": dans_le_seuil,
+                "modele_de_repli": est_repli,
                 "repli": REPLI,
             },
             ensure_ascii=False,
@@ -210,7 +217,7 @@ def main() -> int:
         encoding="utf-8",
     )
     print(f"\nResultat ecrit dans {sortie.relative_to(RACINE)}")
-    return 0 if dans_le_seuil else 1
+    return 0 if (dans_le_seuil or est_repli) else 1
 
 
 if __name__ == "__main__":
