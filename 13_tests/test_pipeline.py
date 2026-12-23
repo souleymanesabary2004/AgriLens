@@ -5,6 +5,7 @@ import math
 import pytest
 from langchain_core.runnables import Runnable
 
+from agrilens.genai.hybrid import hybrid_search
 from agrilens.genai.pipeline import answer, build_chain
 from agrilens.genai.prompt import PROMPT_VERSION, REFUSAL
 
@@ -154,3 +155,69 @@ def test_erreur_du_modele_n_est_pas_cachee():
 
     with pytest.raises(RuntimeError):
         answer("q", chaine(Casse()))
+
+
+def recherches():
+    return (lambda q, n: IDS[:n]), (lambda q, n: list(reversed(IDS))[:n])
+
+
+def chaine_sans_reclasseur(llm, **options):
+    vecteurs, mots = recherches()
+
+    def interdit(question, passages):
+        raise AssertionError("le reclasseur ne doit pas etre appele")
+
+    return build_chain(
+        rechercher_vecteurs=vecteurs,
+        rechercher_mots=mots,
+        textes=TEXTES,
+        scorer=interdit,
+        llm=llm,
+        min_score=options.pop("min_score", 0.0),
+        seuil_soutien=0.5,
+        use_reranker=False,
+        **options,
+    )
+
+
+def test_controle_reclasseur_eteint_redonne_la_recherche_hybride_de_p1_6():
+    vecteurs, mots = recherches()
+    attendu = [h.chunk_id for h in hybrid_search("q", vecteurs, mots, k=5)]
+    llm = FauxLlm(f"x [{attendu[0]}]")
+    r = answer("q", chaine_sans_reclasseur(llm))
+    assert r["passages"] == attendu
+
+
+def test_l_interrupteur_change_vraiment_les_passages():
+    notes = {i: float(n) for n, i in enumerate(IDS)}  # le dernier a la meilleure note
+    allume = answer("q", chaine(FauxLlm(f"x [{IDS[-1]}]"), notes=notes))
+    eteint = answer("q", chaine_sans_reclasseur(FauxLlm(f"x [{IDS[0]}]")))
+    assert allume["passages"] != eteint["passages"]
+
+
+def test_reclasseur_eteint_n_est_jamais_appele_et_n_applique_pas_de_seuil():
+    llm = FauxLlm(f"Les cabosses attaqu\u00e9es se fl\u00e9trissent [{P1}].")
+    r = answer("q", chaine_sans_reclasseur(llm, min_score=1e9))
+    assert r["reranker"] is False and r["seuil_applique"] is False
+    assert r["score_max"] is None and len(llm.appels) == 1
+    assert "reclassement" not in r["durees_s"] and "seuil" not in r["durees_s"]
+
+
+def test_reclasseur_allume_applique_le_seuil_et_le_dit():
+    llm = FauxLlm(f"Les cabosses attaqu\u00e9es se fl\u00e9trissent [{P1}].")
+    r = answer("q", chaine(llm))
+    assert r["reranker"] is True and r["seuil_applique"] is True
+
+
+def test_reclasseur_allume_sans_scorer_est_refuse():
+    vecteurs, mots = recherches()
+    with pytest.raises(ValueError):
+        build_chain(
+            rechercher_vecteurs=vecteurs,
+            rechercher_mots=mots,
+            textes=TEXTES,
+            scorer=None,
+            llm=FauxLlm("x"),
+            min_score=0.0,
+            seuil_soutien=0.5,
+        )
