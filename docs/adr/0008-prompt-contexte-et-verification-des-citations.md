@@ -34,7 +34,7 @@ Un RAG (génération augmentée par la recherche) a trois temps : retrouver des 
 
 **Non vérifié**
 - La fidélité du contenu des réponses aux fiches.
-- La stabilité d'un appel à l'autre à température 0 : un cas a changé de comportement entre deux essais avec `gpt-oss-20b`. Mesuré en P1.12 (répétabilité).
+- La stabilité d'un appel à l'autre à température 0 : aucune question n'a été répétée avec le même prompt, et les différences entre les versions 1 et 2 viennent aussi du changement de consigne. Mesuré en P1.12 (répétabilité).
 - Le comportement avec la vraie recherche, le seuil de pertinence et plusieurs fiches : P1.10 et P1.11.
 
 ## 5. Limites connues
