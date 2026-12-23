@@ -18,3 +18,5 @@ python-multipart==0.0.33
 pytest==9.2.0
 ruff==0.17.6
 openpyxl==3.1.5
+
+langchain-core==1.9.5
