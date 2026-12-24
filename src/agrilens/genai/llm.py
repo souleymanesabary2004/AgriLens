@@ -35,6 +35,7 @@ from typing import Any
 
 ADRESSE_OLLAMA = "http://localhost:11434"
 MODELE_LOCAL_DEFAUT = "phi4-mini"  # modele de verification de l'adaptateur, pas un choix final
+MAX_TOKENS_DEFAUT = 512  # garde-fou de longueur
 DELAI_DEFAUT_S = 300.0  # un modele local sur processeur peut mettre plusieurs dizaines de s
 ADRESSE_API_DEFAUT = "https://api.groq.com/openai/v1"  # a confirmer le jour du choix
 MODELE_API_DEFAUT = "openai/gpt-oss-20b"  # candidat de test, pas un choix final
@@ -121,7 +122,7 @@ class OllamaLLM:
                 {"role": "user", "content": user},
             ],
             "stream": False,
-            "options": {"temperature": self.temperature},
+            "options": {"temperature": self.temperature, "num_predict": MAX_TOKENS_DEFAUT},
         }
         debut = time.perf_counter()
         brut = _post_json(
@@ -136,6 +137,7 @@ class OllamaLLM:
             "latency_s": latence,
             "tokens_in": brut.get("prompt_eval_count"),
             "tokens_out": brut.get("eval_count"),
+            "tronquee": brut.get("done_reason") == "length",
             "cost_eur": 0.0,
             "model": self.model,
         }

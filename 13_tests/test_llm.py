@@ -32,7 +32,8 @@ def _faux_post(reponse, recu=None):
 def test_generate_renvoie_la_forme_attendue(monkeypatch):
     monkeypatch.setattr(llm, "_post_json", _faux_post(REPONSE_OLLAMA))
     r = OllamaLLM(model="m").generate("consigne", "question")
-    assert set(r) == {"text", "latency_s", "tokens_in", "tokens_out", "cost_eur", "model"}
+    attendu = {"text", "latency_s", "tokens_in", "tokens_out", "cost_eur", "model", "tronquee"}
+    assert set(r) == attendu
     assert r["text"] == "Bonjour"
     assert (r["tokens_in"], r["tokens_out"]) == (13, 16)
     assert r["cost_eur"] == 0.0
@@ -281,3 +282,22 @@ def test_api_quota_depasse_indique_le_delai_d_attente(api_env):
     serveur = _serveur(statut=429, corps="{}", entetes_reponse={"Retry-After": "7"})
     with serveur as adresse, pytest.raises(LlmError, match=r"429.*7 s"):
         ApiLLM(model="m", base_url=adresse, delai_s=10).generate("c", "q")
+
+
+def test_la_limite_de_longueur_est_envoyee_a_ollama(monkeypatch):
+    recu: dict = {}
+    monkeypatch.setattr(llm, "_post_json", _faux_post(REPONSE_OLLAMA, recu))
+    OllamaLLM(model="m").generate("consigne", "question")
+    assert recu["charge"]["options"]["num_predict"] == llm.MAX_TOKENS_DEFAUT
+
+
+def test_une_reponse_coupee_par_la_limite_est_signalee(monkeypatch):
+    coupee = {**REPONSE_OLLAMA, "done_reason": "length"}
+    monkeypatch.setattr(llm, "_post_json", _faux_post(coupee))
+    assert OllamaLLM(model="m").generate("c", "q")["tronquee"] is True
+
+
+def test_une_reponse_terminee_normalement_n_est_pas_signalee(monkeypatch):
+    finie = {**REPONSE_OLLAMA, "done_reason": "stop"}
+    monkeypatch.setattr(llm, "_post_json", _faux_post(finie))
+    assert OllamaLLM(model="m").generate("c", "q")["tronquee"] is False
