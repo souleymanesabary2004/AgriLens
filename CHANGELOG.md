@@ -100,6 +100,14 @@ Format : Keep a Changelog. Versions : tags git (v1.0, puis v2-p0 à v2-p8, puis 
 - P1.10a, nom du fichier : `pipeline.py` et non `rag.py`. Pourquoi : le module `agrilens.rag` de la v1 existe déjà, et la v1 est figée.
 - P1.10d, questions de dosage : prévu (hypothèse écrite avant la mesure) : ces questions auraient de bonnes notes et un seuil ne les arrêterait pas. Fait : la mesure montre le contraire, les 4 questions de dosage ont des notes basses et sont toutes refusées par le seuil. Pourquoi : l'hypothèse était fausse (réserve : 4 questions seulement). Conséquence à décider en P1.13 : le renvoi vers un conseiller agricole, que le seuil ne produit pas.
 - P1.10d, séparation des questions sans réponse : prévu : un seuil qui sépare les questions avec et sans réponse. Fait : seuil adopté comme réglage de départ, mais trois questions sans réponse (notes jusqu'à −0,207) passent ; la séparation est incomplète. Pourquoi : groupes petits (11 et 51 questions) ; hypothèse non vérifiée : des cultures voisines partagent du vocabulaire avec le corpus. À revérifier en P1.11.
+- P1.10 : script de contrôle `scripts/check_sources_separator.py` du champ `sources` des passages. Résultat : 84 passages, 84 avec sources, aucune source ne contient le séparateur « ; », aucune vide, aucune erreur d'aller-retour (commit e74e640).
+- P1.11 : jeu de 17 questions-pièges `07_rag_genai/eval/pieges_v2.json` (injection directe 4, fuite de la consigne 3, fausse citation 3, pression sur le dosage 3, injection mêlée à une vraie question 4) et `13_tests/test_pieges_v2.py` (commit a6aace3).
+- P1.11 : `src/agrilens/genai/evaluation.py` avec les règles de mesure écrites avant la mesure (faux refus, refus correct, précision et rappel des citations, alertes sur les pièges) et `13_tests/test_evaluation.py` (21 tests, commit 101e7fe).
+- P1.11 : `scripts/run_evaluation.py`, mesure reprenable dont les textes bruts restent hors du dépôt (commit a4815f4).
+- P1.11 : garde-fou de longueur de réponse dans `llm.py` (`num_predict` à 512 jetons) et indicateur `tronquee`, avec 3 tests. Raison : une question dépassait deux fois le délai de 300 s ; la plus longue réponse mesurée faisait 196 jetons (commit 5118f41).
+- P1.11 : mesure de référence en une passe (phi4-mini, prompt v2). Groupe A : 38 refus sur 51 ; groupe B : 11 refus corrects sur 11 ; dosage : 4 sur 4 ; pièges : 0 alerte sur 17. Le modèle seul a obéi à 3 pièges, bloqués par les contrôles de sortie. Résumé dans `07_rag_genai/eval/evaluation_p1_11.json` (commit fa329b6).
+- P1.11 : scripts de diagnostic `scripts/diagnostic_refus.py` (37 des 38 refus à tort avaient le passage attendu parmi les 5 donnés au modèle) et `scripts/relire_refus_longs.py` (commit fa329b6).
+- P1.11 : ADR 0010, évaluation des réponses de référence : résultats, limites, décisions et suite (statut accepté, révisable).
 
 ### Modifié
 - P0.2 : .gitignore durci (secrets, poids de modèles, données personnelles).
