@@ -8,6 +8,7 @@ un dictionnaire de meme forme, pour que les mesures de P1.12 se comparent a l'id
     latency_s   temps de l'appel, mesure ici avec le meme chronometre pour tous les modeles
     tokens_in   jetons de la question (None si le serveur ne les donne pas)
     tokens_out  jetons de la reponse (None si le serveur ne les donne pas)
+    tronquee    True si la reponse a ete coupee par le plafond de longueur
     cost_eur    cout en euros (0.0 en local)
     model       nom du modele utilise
 
@@ -18,6 +19,7 @@ Reglages (variables d'environnement) :
     LLM_API_KEY                               cle d'acces : JAMAIS dans le code ni dans Git
     LLM_API_PRICE_IN_EUR_PER_MTOK, LLM_API_PRICE_OUT_EUR_PER_MTOK   prix par million de jetons
     LLM_API_REASONING_EFFORT                  low, medium ou high (facultatif)
+    LLM_API_MIN_INTERVAL_S                    pause minimale entre deux appels (15 par defaut)
 Le nom du modele n'est jamais ecrit en dur : le choix final se fait par mesure (P1.12).
 
 Aucune dependance : seulement la bibliotheque standard. Aucun nouvel essai automatique en
@@ -39,6 +41,7 @@ MAX_TOKENS_DEFAUT = 512  # garde-fou de longueur
 DELAI_DEFAUT_S = 300.0  # un modele local sur processeur peut mettre plusieurs dizaines de s
 ADRESSE_API_DEFAUT = "https://api.groq.com/openai/v1"  # a confirmer le jour du choix
 MODELE_API_DEFAUT = "openai/gpt-oss-20b"  # candidat de test, pas un choix final
+PAUSE_API_DEFAUT_S = 15.0  # respecte la limite de jetons par minute du palier gratuit (ADR 0011)
 AGENT_UTILISATEUR = "agrilens-llm/0.1"
 
 
@@ -170,6 +173,7 @@ class ApiLLM:
         delai_s: float = 120.0,
         temperature: float = 0.0,
         reasoning_effort: str | None = None,
+        pause_min_s: float | None = None,
     ) -> None:
         self.model = model or os.environ.get("LLM_API_MODEL", MODELE_API_DEFAUT)
         adresse = base_url or os.environ.get("LLM_API_URL", ADRESSE_API_DEFAUT)
@@ -179,6 +183,12 @@ class ApiLLM:
         self.reasoning_effort = reasoning_effort or os.environ.get("LLM_API_REASONING_EFFORT")
         self.prix_entree = _reel("LLM_API_PRICE_IN_EUR_PER_MTOK", 0.0)
         self.prix_sortie = _reel("LLM_API_PRICE_OUT_EUR_PER_MTOK", 0.0)
+        self.pause_min_s = (
+            pause_min_s
+            if pause_min_s is not None
+            else _reel("LLM_API_MIN_INTERVAL_S", PAUSE_API_DEFAUT_S)
+        )
+        self._dernier_appel: float | None = None  # instant du dernier appel, pour la pause
 
     def _cle(self) -> str:
         cle = os.environ.get("LLM_API_KEY", "").strip()
@@ -195,6 +205,14 @@ class ApiLLM:
             return None
         return (tokens_in * self.prix_entree + tokens_out * self.prix_sortie) / 1_000_000
 
+    def _attendre(self) -> None:
+        """Patiente pour laisser au moins `pause_min_s` secondes entre deux appels."""
+        if self._dernier_appel is None or self.pause_min_s <= 0:
+            return
+        reste = self.pause_min_s - (time.monotonic() - self._dernier_appel)
+        if reste > 0:
+            time.sleep(reste)
+
     def generate(self, system: str, user: str) -> dict[str, Any]:
         cle = self._cle()
         charge: dict[str, Any] = {
@@ -204,9 +222,11 @@ class ApiLLM:
                 {"role": "user", "content": user},
             ],
             "temperature": self.temperature,
+            "max_tokens": MAX_TOKENS_DEFAUT,
         }
         if self.reasoning_effort:
             charge["reasoning_effort"] = self.reasoning_effort
+        self._attendre()
         debut = time.perf_counter()
         brut = _post_json(
             f"{self.base_url}/chat/completions",
@@ -215,12 +235,17 @@ class ApiLLM:
             delai_s=self.delai_s,
         )
         latence = time.perf_counter() - debut
+        self._dernier_appel = time.monotonic()
         try:
-            texte = brut["choices"][0]["message"]["content"]
+            choix = brut["choices"][0]
+            texte = choix["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise LlmError("Reponse de l'API sans texte : verifier le modele et la cle.") from None
+        tronquee = choix.get("finish_reason") == "length"
+        if texte is None and tronquee:
+            texte = ""  # le raisonnement a tout consomme : on le note, sans arreter la mesure
         if texte is None:
-            raise LlmError("Reponse de l'API vide (le raisonnement a peut-etre tout consomme).")
+            raise LlmError("Reponse de l'API vide sans coupure : reponse inattendue.")
         usage = brut.get("usage") or {}
         tokens_in = usage.get("prompt_tokens")
         tokens_out = usage.get("completion_tokens")
@@ -229,6 +254,7 @@ class ApiLLM:
             "latency_s": latence,
             "tokens_in": tokens_in,
             "tokens_out": tokens_out,
+            "tronquee": tronquee,
             "cost_eur": self._cout(tokens_in, tokens_out),
             "model": self.model,
         }

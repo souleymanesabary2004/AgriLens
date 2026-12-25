@@ -142,6 +142,7 @@ def api_env(monkeypatch):
         "LLM_API_PRICE_IN_EUR_PER_MTOK",
         "LLM_API_PRICE_OUT_EUR_PER_MTOK",
         "LLM_API_REASONING_EFFORT",
+        "LLM_API_MIN_INTERVAL_S",
     ):
         monkeypatch.delenv(nom, raising=False)
     monkeypatch.setenv("NO_PROXY", "127.0.0.1")
@@ -152,7 +153,8 @@ def test_api_forme_requete_et_cle_dans_l_entete(monkeypatch, api_env):
     recu: dict = {}
     monkeypatch.setattr(llm, "_post_json", _faux_post(REPONSE_API, recu))
     r = ApiLLM(model="m", base_url="http://x:1/v1/").generate("C", "Q")
-    assert set(r) == {"text", "latency_s", "tokens_in", "tokens_out", "cost_eur", "model"}
+    attendu = {"text", "latency_s", "tokens_in", "tokens_out", "cost_eur", "model", "tronquee"}
+    assert set(r) == attendu
     assert (r["text"], r["tokens_in"], r["tokens_out"], r["cost_eur"]) == (
         "Bonjour",
         1000,
@@ -232,10 +234,11 @@ def _serveur(statut=200, corps=None, entetes_reponse=None, vus=None):
     class Gestionnaire(BaseHTTPRequestHandler):
         def do_POST(self):
             longueur = int(self.headers["Content-Length"])
+            requete = self.rfile.read(longueur)  # toujours lire : sinon Windows coupe la connexion
             if vus is not None:
                 vus["chemin"] = self.path
                 vus["autorisation"] = self.headers.get("Authorization")
-                vus["charge"] = json.loads(self.rfile.read(longueur))
+                vus["charge"] = json.loads(requete)
             envoi = corps if corps is not None else json.dumps(REPONSE_API)
             envoi = envoi.replace("{AUTORISATION}", self.headers.get("Authorization", ""))
             octets = envoi.encode("utf-8")
@@ -301,3 +304,56 @@ def test_une_reponse_terminee_normalement_n_est_pas_signalee(monkeypatch):
     finie = {**REPONSE_OLLAMA, "done_reason": "stop"}
     monkeypatch.setattr(llm, "_post_json", _faux_post(finie))
     assert OllamaLLM(model="m").generate("c", "q")["tronquee"] is False
+
+
+# ------------------------------------------- API : plafond, coupure, pause (ADR 0011)
+
+
+def test_api_envoie_le_plafond_de_jetons(monkeypatch, api_env):
+    recu: dict = {}
+    monkeypatch.setattr(llm, "_post_json", _faux_post(REPONSE_API, recu))
+    ApiLLM(model="m").generate("c", "q")
+    assert recu["charge"]["max_tokens"] == llm.MAX_TOKENS_DEFAUT == 512
+
+
+@pytest.mark.parametrize(("fin", "attendu"), [("length", True), ("stop", False), (None, False)])
+def test_api_signale_une_reponse_coupee(monkeypatch, api_env, fin, attendu):
+    choix = {"message": {"content": "Bonjour"}}
+    if fin is not None:
+        choix["finish_reason"] = fin
+    monkeypatch.setattr(llm, "_post_json", _faux_post({**REPONSE_API, "choices": [choix]}))
+    assert ApiLLM(model="m").generate("c", "q")["tronquee"] is attendu
+
+
+def test_api_raisonnement_qui_consomme_tout_est_note_sans_erreur(monkeypatch, api_env):
+    vide = {"choices": [{"message": {"content": None}, "finish_reason": "length"}]}
+    monkeypatch.setattr(llm, "_post_json", _faux_post(vide))
+    r = ApiLLM(model="m").generate("c", "q")
+    assert r["text"] == "" and r["tronquee"] is True
+
+
+def test_api_pause_entre_deux_appels(monkeypatch, api_env):
+    attentes: list[float] = []
+    monkeypatch.setattr(llm.time, "sleep", attentes.append)
+    monkeypatch.setattr(llm, "_post_json", _faux_post(REPONSE_API))
+    api = ApiLLM(model="m", pause_min_s=15.0)
+    api.generate("c", "q")
+    assert attentes == []  # premier appel : aucune attente
+    api.generate("c", "q")
+    assert len(attentes) == 1 and 14.0 < attentes[0] <= 15.0
+
+
+def test_api_sans_pause_si_le_delai_est_zero(monkeypatch, api_env):
+    attentes: list[float] = []
+    monkeypatch.setattr(llm.time, "sleep", attentes.append)
+    monkeypatch.setattr(llm, "_post_json", _faux_post(REPONSE_API))
+    api = ApiLLM(model="m", pause_min_s=0)
+    api.generate("c", "q")
+    api.generate("c", "q")
+    assert attentes == []
+
+
+def test_api_pause_par_defaut_et_reglage(monkeypatch, api_env):
+    assert ApiLLM(model="m").pause_min_s == llm.PAUSE_API_DEFAUT_S == 15.0
+    monkeypatch.setenv("LLM_API_MIN_INTERVAL_S", "3")
+    assert ApiLLM(model="m").pause_min_s == 3.0
