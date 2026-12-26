@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-26",
+  "regle": "docs/adr/0011-comparaison-des-modeles-de-langage-regle.md",
+  "ids": [
+    "v2-001",
+    "v2-002",
+    "v2-003",
+    "v2-004",
+    "v2-005",
+    "v2-006",
+    "v2-007",
+    "v2-008",
+    "v2-009",
+    "v2-010",
+    "v2-011",
+    "v2-012",
+    "v2-013",
+    "v2-014",
+    "v2-015"
+  ],
+  "verdicts_changes": 0,
+  "ids_changes": [],
+  "reponses_tronquees_a_la_repetition": []
+}
